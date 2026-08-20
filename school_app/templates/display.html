@@ -1,0 +1,251 @@
+
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /* ==========================
+   Professional CRUD UI
+   ========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+/* Animated Background */
+
+@keyframes bgMove{
+    0%{
+        background-position:0% 50%;
+    }
+    50%{
+        background-position:100% 50%;
+    }
+    100%{
+        background-position:0% 50%;
+    }
+}
+
+/* Table */
+
+table{
+    width:90%;
+    max-width:1100px;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:18px;
+    backdrop-filter:blur(15px);
+    background:rgba(255,255,255,0.08);
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.35),
+    inset 0 0 0 1px rgba(255,255,255,.1);
+
+    animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+th{
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    color:white;
+    padding:18px;
+    font-size:16px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+}
+
+td{
+    padding:18px;
+    text-align:center;
+    color:#f8fafc;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    transition:.35s;
+}
+
+tr{
+    transition:.4s;
+}
+
+tbody tr:hover{
+    background:rgba(255,255,255,.08);
+    transform:scale(1.01);
+}
+
+tbody tr:hover td{
+    color:#ffffff;
+}
+
+/* Links */
+
+a{
+    display:inline-block;
+    text-decoration:none;
+    padding:10px 20px;
+    margin:5px;
+    border-radius:40px;
+    color:white;
+    font-weight:600;
+    transition:.35s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+/* Shine Animation */
+
+a::before{
+    content:"";
+    position:absolute;
+    left:-120%;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,.25);
+    transform:skewX(-25deg);
+    transition:.6s;
+}
+
+a:hover::before{
+    left:120%;
+}
+
+/* Delete Button */
+
+a:first-child{
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+    box-shadow:0 8px 20px rgba(239,68,68,.35);
+}
+
+/* Update Button */
+
+a:last-child{
+    background:linear-gradient(135deg,#10b981,#059669);
+    box-shadow:0 8px 20px rgba(16,185,129,.35);
+}
+
+a:hover{
+    transform:translateY(-4px) scale(1.05);
+}
+
+a:active{
+    transform:scale(.95);
+}
+
+/* Alternate Rows */
+
+tbody tr:nth-child(even){
+    background:rgba(255,255,255,.03);
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+table{
+    width:100%;
+}
+
+th,
+td{
+    padding:14px;
+    font-size:14px;
+}
+
+a{
+    padding:8px 15px;
+    font-size:13px;
+}
+
+}
+
+@media(max-width:650px){
+
+body{
+    padding:20px;
+}
+
+table{
+    display:block;
+    overflow-x:auto;
+    white-space:nowrap;
+}
+
+}
+
+/* Custom Scrollbar */
+
+::-webkit-scrollbar{
+    width:10px;
+    height:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#1e293b;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(#3b82f6,#7c3aed);
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:linear-gradient(#2563eb,#9333ea);
+}
+</style>
+<body>
+        
+    <table border="1 , solid">
+        <tr>
+            <th>SR NO</th>
+            <th>FIRST NAME</th>
+            <th>LAST NAME</th>
+            <th>DELETE / UPDATE</th>
+        </tr>
+
+        {% for x in shows%}
+
+        <tr>
+            <td>{{x.sr_no}}</td>
+            <td>{{x.firstname}}</td>
+            <td>{{x.lastname}}</td>
+            <td>
+                <a href="{% url 'delete' x.id%}">delete</a> 
+                <a href="{% url 'update' x.id%}">update</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html> 
